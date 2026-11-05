@@ -15,50 +15,65 @@ env:
   ALIYUN_REGISTRY_PASSWORD: "${{ secrets.ALIYUN_REGISTRY_PASSWORD }}"
 
 jobs:
-
   build:
     name: Pull
     runs-on: ubuntu-latest
+
     steps:
-    - name: Before freeing up disk space
-      run: |
-        echo "Before freeing up disk space"
-        echo "=============================================================================="
-        df -hT
-        echo "=============================================================================="
+      - name: Before freeing up disk space
+        shell: bash
+        run: |
+          echo "=== Disk space before changes ==="
+          df -hT
+          echo "=== Inodes ==="
+          df -i
 
-    # 增加可用磁盘空间
-    - name: Maximize build space
-      uses: easimon/maximize-build-space@master
-      with:
+      # 必须先停服务，再覆盖它们使用的数据目录
+      - name: Stop Docker and containerd
+        shell: bash
+        run: |
+          sudo systemctl stop docker.service docker.socket
+          sudo systemctl stop containerd.service
 
-        root-reserve-mb: 2048
-        swap-size-mb: 128
-        remove-dotnet: 'true'
-        remove-haskell: 'true'
-        # 如果空间还是不够用，可以把以下开启，清理出更多空间
-        # remove-android: 'true'
-        # remove-codeql: 'true'
-        build-mount-path: '/var/lib/docker/'
+      - name: Maximize image storage space
+        uses: easimon/maximize-build-space@master
+        with:
+          # 给系统、checkout、Docker 其他数据保留空间
+          root-reserve-mb: 4096
+          swap-size-mb: 128
+          remove-dotnet: 'true'
+          remove-haskell: 'true'
 
-    - name: Restart docker
-      run: sudo service docker restart
+          # 当前镜像层实际存储的位置
+          build-mount-path: '/var/lib/containerd'
 
-    - name: Free up disk space complete
-      run: |
-        echo "Free up disk space complete"
-        echo "=============================================================================="
-        df -hT
-        echo "=============================================================================="
+      - name: Start Docker and check storage
+        shell: bash
+        run: |
+          sudo systemctl start containerd.service
+          sudo systemctl start docker.socket docker.service
 
-    - name: Checkout Code
-      uses: actions/checkout@v4
+          echo "=== Docker storage backend ==="
+          docker info
 
-    - name: Docker Setup Buildx
-      uses: docker/setup-buildx-action@v3
+          echo "=== Disk space after changes ==="
+          df -hT / /var/lib/docker /var/lib/containerd
 
-    - name: Build and push image Aliyun
-      run: |
+          echo "=== Inodes ==="
+          df -i / /var/lib/docker /var/lib/containerd
+
+          echo "=== Mount containing image storage ==="
+          findmnt -T /var/lib/containerd
+
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      # 不需要 docker/setup-buildx-action：
+      # 后面只做 docker pull / tag / push
+
+      - name: Build and push image Aliyun
+        shell: bash
+        run: |
         docker login -u $ALIYUN_REGISTRY_USER -p $ALIYUN_REGISTRY_PASSWORD $ALIYUN_REGISTRY
         # 数据预处理,判断镜像是否重名
         declare -A duplicate_images

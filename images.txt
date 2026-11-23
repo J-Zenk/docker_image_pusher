@@ -8,6 +8,7 @@
 #node:22-alpine3.20
 #pytorch/manylinux2_28-builder:cuda13.0
 #infiniflow/ragflow-base:v2.1
+ghcr.io/theroyallab/tabbyapi:latest
 openroad/orfs:latest
 calciumion/new-api:latest
 mtphotos/mt-photos-ai:cuda-13.0
@@ -39,7 +40,7 @@ docker.io/infiniflow/ragflow_deps:latest
 awwaawwa/pdfmathtranslate-next
 awwaawwa/pdfmathtranslate-next:dev
 ghcr.io/open-webui/open-webui:main
-#ghcr.io/ggml-org/llama.cpp:full-cuda
+ghcr.io/ggml-org/llama.cpp:full-cuda
 #xprobe/xinference:latest
 #ghcr.io/open-webui/mcpo:main  
 #openmmlab/lmdeploy:latest

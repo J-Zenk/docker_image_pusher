@@ -23,9 +23,9 @@ vllm/vllm-router:nightly
 #gitlab/gitlab-ee:18.8.10-ee.0
 lmsysorg/sglang:latest
 #nvidia/cuda:12.1.0-runtime-ubuntu22.04
-#ghcr.io/ggml-org/llama.cpp:server-cuda13
-#nvidia/dcgm:4.5.2-1-ubi9
-#nvidia/dcgm:4.5.2-1-ubuntu22.04
+ghcr.io/ggml-org/llama.cpp:server-cuda13
+#nvidia/dcgm:4.7.1-ubi10
+#nvidia/dcgm:4.7.1-ubuntu24.04
 dockurr/windows
 lscr.io/linuxserver/zotero:latest
 ghcr.io/open-webui/open-terminal
@@ -40,7 +40,7 @@ docker.io/infiniflow/ragflow_deps:latest
 awwaawwa/pdfmathtranslate-next
 awwaawwa/pdfmathtranslate-next:dev
 ghcr.io/open-webui/open-webui:main
-ghcr.io/ggml-org/llama.cpp:full-cuda
+ghcr.io/ggml-org/llama.cpp:full-cuda13
 #xprobe/xinference:latest
 #ghcr.io/open-webui/mcpo:main  
 #openmmlab/lmdeploy:latest

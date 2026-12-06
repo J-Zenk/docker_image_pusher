@@ -48,3 +48,19 @@ awwaawwa/pdfmathtranslate-next:dev
 #pandoc/extra:latest
 #支持指定架构
 #--platform=linux/arm64 xiaoyaliu/alist
+#WeKonra
+paradedb/paradedb:v0.25.11-pg17
+redis:7.0-alpine
+busybox:1.36
+searxng/searxng:latest
+pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+neo4j:2025.10.1
+qdrant/qdrant:v1.16.2
+milvusdb/milvus:v2.6.11
+semitechnologies/weaviate:1.28.4
+apache/doris:fe-4.1.0
+apache/doris:be-4.1.0
+dexidp/dex:latest
+clickhouse/clickhouse-server:24.8
+langfuse/langfuse-worker:3
+langfuse/langfuse:3

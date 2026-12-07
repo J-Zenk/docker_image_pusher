@@ -1,3 +1,7 @@
+wechatopenai/weknora-ui:latest
+wechatopenai/weknora-app:latest
+wechatopenai/weknora-sandbox:latest
+wechatopenai/weknora-docreader:latest
 #tutelgroup/deepseek-671b:a100x8-chat-20250827   
 #pytorch/pytorch:2.5.0-cuda12.4-cudnn9-devel
 #ubuntu:22.04
